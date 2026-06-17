@@ -96,5 +96,42 @@
 <div class="playback-bar"><button class="btn-play" id="btnPlay" disabled>▶</button><div class="time-info"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div class="time-labels"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div><button class="btn-stop" id="btnStop">■ Dur</button></div>
 <button class="btn-reset" id="btnReset">↺ Tüm efektleri sıfırla</button>
 <footer>Web Audio API · Tarayıcıda çalışır, sunucu gerektirmez</footer>
+<script>
+  const slLow = document.getElementById('lowPass');
+  const slHigh = document.getElementById('highPass');
+  const slEcho = document.getElementById('echoMix');
+  const slDelay = document.getElementById('delayTime');
+  const slFeedback = document.getElementById('feedback');
+  const btnReset = document.getElementById('btnReset');
+
+  slLow.addEventListener('input', () => {
+    const v = +slLow.value;
+    document.getElementById('lowVal').textContent = v >= 1000 ? `${(v/1000).toFixed(0)} kHz` : `${v} Hz`;
+    document.getElementById('cardLow').classList.toggle('active', v < 20000);
+  });
+
+  slHigh.addEventListener('input', () => {
+    const v = +slHigh.value;
+    document.getElementById('highVal').textContent = v >= 1000 ? `${(v/1000).toFixed(1)} kHz` : `${v} Hz`;
+    document.getElementById('cardHigh').classList.toggle('active', v > 20);
+  });
+
+  slEcho.addEventListener('input', () => {
+    const v = +slEcho.value;
+    document.getElementById('echoVal').textContent = `${v}%`;
+    document.getElementById('cardEcho').classList.toggle('active', v > 0);
+  });
+
+  slDelay.addEventListener('input', () => { document.getElementById('delayVal').textContent = `${(+slDelay.value).toFixed(2)}s`; });
+  slFeedback.addEventListener('input', () => { document.getElementById('feedbackVal').textContent = `${+slFeedback.value}%`; });
+
+  btnReset.addEventListener('click', () => {
+    slLow.value = 20000; slLow.dispatchEvent(new Event('input'));
+    slHigh.value = 20;   slHigh.dispatchEvent(new Event('input'));
+    slEcho.value = 0;    slEcho.dispatchEvent(new Event('input'));
+    slDelay.value = 0.3; slDelay.dispatchEvent(new Event('input'));
+    slFeedback.value = 40; slFeedback.dispatchEvent(new Event('input'));
+  });
+</script>
 </body>
 </html>
