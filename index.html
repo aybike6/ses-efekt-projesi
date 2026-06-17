@@ -6,125 +6,778 @@
 <title>Ses Efekt Stüdyosu</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --bg: #0a0a0f; --surface: #13131a; --card: #1c1c27; --border: #2a2a3d; --accent: #7c5cfc; --accent2: #c45cfc; --green: #3dffa0; --text: #e8e8f0; --muted: #6b6b88; --danger: #ff4f6d; }
-  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; line-height: 1.5; }
-  body { display: flex; flex-direction: column; align-items: center; padding: 40px 16px 60px; min-height: 100vh; background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,92,252,0.18) 0%, transparent 70%), var(--bg); }
-  header { text-align: center; margin-bottom: 40px; max-width: 560px; }
-  .logo-mark { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .waveform-icon { display: flex; align-items: center; gap: 3px; height: 28px; }
-  .waveform-icon span { display: block; width: 4px; border-radius: 2px; background: var(--accent); animation: wave 1.2s ease-in-out infinite; }
-  .waveform-icon span:nth-child(1) { height: 10px; animation-delay: 0s; } .waveform-icon span:nth-child(2) { height: 22px; animation-delay: 0.15s; } .waveform-icon span:nth-child(3) { height: 16px; animation-delay: 0.3s; } .waveform-icon span:nth-child(4) { height: 26px; animation-delay: 0.45s; } .waveform-icon span:nth-child(5) { height: 12px; animation-delay: 0.6s; }
-  @keyframes wave { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.4); opacity: 0.5; } }
-  h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: -0.5px; background: linear-gradient(135deg, var(--text) 40%, var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  header p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
-  .upload-zone { width: 100%; max-width: 560px; border: 2px dashed var(--border); border-radius: 16px; padding: 36px 24px; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; margin-bottom: 28px; position: relative; }
-  .upload-zone:hover, .upload-zone.drag-over { border-color: var(--accent); background: rgba(124,92,252,0.06); }
-  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-  .upload-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
-  .upload-zone h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
-  .upload-zone p { font-size: 0.85rem; color: var(--muted); }
-  .file-info { display: none; width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 28px; align-items: center; gap: 12px; }
+
+  :root {
+    --bg:        #0a0a0f;
+    --surface:   #13131a;
+    --card:      #1c1c27;
+    --border:    #2a2a3d;
+    --accent:    #7c5cfc;
+    --accent2:   #c45cfc;
+    --green:     #3dffa0;
+    --text:      #e8e8f0;
+    --muted:     #6b6b88;
+    --danger:    #ff4f6d;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.5;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px 60px;
+    min-height: 100vh;
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,92,252,0.18) 0%, transparent 70%), var(--bg);
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 560px;
+  }
+
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .waveform-icon {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 28px;
+  }
+
+  .waveform-icon span {
+    display: block;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .waveform-icon span:nth-child(1) { height: 10px; animation-delay: 0s; }
+  .waveform-icon span:nth-child(2) { height: 22px; animation-delay: 0.15s; }
+  .waveform-icon span:nth-child(3) { height: 16px; animation-delay: 0.3s; }
+  .waveform-icon span:nth-child(4) { height: 26px; animation-delay: 0.45s; }
+  .waveform-icon span:nth-child(5) { height: 12px; animation-delay: 0.6s; }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50%       { transform: scaleY(0.4); opacity: 0.5; }
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text) 40%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+
+  /* ── Upload zone ── */
+  .upload-zone {
+    width: 100%;
+    max-width: 560px;
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--accent);
+    background: rgba(124,92,252,0.06);
+  }
+
+  .upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .upload-icon {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .upload-zone h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .upload-zone p {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ── File loaded bar ── */
+  .file-info {
+    display: none;
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    align-items: center;
+    gap: 12px;
+  }
+
   .file-info.visible { display: flex; }
-  .file-dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 8px var(--green); }
-  .file-name { flex: 1; font-size: 0.9rem; font-family: 'Space Mono', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .btn-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 2px 6px; border-radius: 6px; transition: color 0.2s; } .btn-remove:hover { color: var(--danger); }
-  .controls { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
-  .effect-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; transition: border-color 0.2s; }
+
+  .file-dot {
+    width: 10px; height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--green);
+  }
+
+  .file-name {
+    flex: 1;
+    font-size: 0.9rem;
+    font-family: 'Space Mono', monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-remove {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: color 0.2s;
+  }
+  .btn-remove:hover { color: var(--danger); }
+
+  /* ── Controls container ── */
+  .controls {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  /* ── Effect card ── */
+  .effect-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    transition: border-color 0.2s;
+  }
+
   .effect-card.active { border-color: var(--accent); }
-  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
   .card-title-group { display: flex; align-items: center; gap: 10px; }
+
   .card-emoji { font-size: 1.3rem; }
-  .card-title { font-size: 1rem; font-weight: 600; }
-  .card-subtitle { font-size: 0.8rem; color: var(--muted); }
-  .card-value { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--accent2); background: rgba(196,92,252,0.1); padding: 3px 10px; border-radius: 20px; min-width: 60px; text-align: center; }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .card-subtitle {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .card-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent2);
+    background: rgba(196,92,252,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    min-width: 60px;
+    text-align: center;
+  }
+
+  /* ── Slider ── */
   .slider-wrap { position: relative; }
-  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; background: var(--border); outline: none; cursor: pointer; transition: background 0.2s; }
-  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(124,92,252,0.6); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
-  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); box-shadow: 0 0 18px rgba(124,92,252,0.8); }
-  .slider-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
-  .echo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
-  .echo-param label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
-  .playback-bar { width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-  .btn-play { width: 52px; height: 52px; border-radius: 50%; border: none; background: var(--accent); color: #fff; font-size: 1.3rem; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 20px rgba(124,92,252,0.45); }
-  .btn-play:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(124,92,252,0.65); }
-  .btn-play:disabled { background: var(--border); box-shadow: none; cursor: not-allowed; }
-  .time-info { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-  .progress-bar { width: 100%; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width 0.25s linear; border-radius: 3px; }
-  .time-labels { display: flex; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--muted); }
-  .btn-stop { background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 10px; padding: 8px 14px; cursor: pointer; font-size: 0.82rem; font-family: 'Space Grotesk', sans-serif; transition: border-color 0.2s, color 0.2s; } .btn-stop:hover { border-color: var(--danger); color: var(--danger); }
-  .btn-reset { width: 100%; max-width: 560px; border: 1px solid var(--border); background: none; color: var(--muted); border-radius: 10px; padding: 12px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; transition: border-color 0.2s, color 0.2s; } .btn-reset:hover { border-color: var(--accent); color: var(--text); }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(124,92,252,0.6);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 18px rgba(124,92,252,0.8);
+  }
+
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── Echo sub-row ── */
+  .echo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .echo-param label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* ── Playback bar ── */
+  .playback-bar {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .btn-play {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(124,92,252,0.45);
+  }
+
+  .btn-play:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(124,92,252,0.65);
+  }
+
+  .btn-play:disabled {
+    background: var(--border);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .time-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 0.25s linear;
+    border-radius: 3px;
+  }
+
+  .time-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .btn-stop {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-stop:hover { border-color: var(--danger); color: var(--danger); }
+
+  /* ── Reset ── */
+  .btn-reset {
+    width: 100%;
+    max-width: 560px;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.88rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-reset:hover { border-color: var(--accent); color: var(--text); }
+
+  /* ── Disabled state ── */
   .controls.disabled { opacity: 0.4; pointer-events: none; }
-  #visualizer { width: 100%; max-width: 560px; height: 64px; border-radius: 10px; margin-bottom: 20px; background: var(--surface); border: 1px solid var(--border); display: none; }
+
+  /* ── Visualizer ── */
+  #visualizer {
+    width: 100%;
+    max-width: 560px;
+    height: 64px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: none;
+  }
   #visualizer.visible { display: block; }
-  footer { margin-top: 32px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 32px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo-mark"><div class="waveform-icon"><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="logo-mark">
+    <div class="waveform-icon">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
   <h1>Ses Efekt Stüdyosu</h1>
   <p>MP3 yükle, potansiyometreleri çevir — sesi şekillendir.</p>
 </header>
+
+<!-- Upload -->
 <div class="upload-zone" id="uploadZone">
   <input type="file" id="fileInput" accept=".mp3,audio/*">
   <span class="upload-icon">🎵</span>
   <h2>MP3 dosyasını sürükle veya tıkla</h2>
   <p>MP3, WAV, OGG — tüm ses dosyaları desteklenir</p>
 </div>
-<div class="file-info" id="fileInfo"><div class="file-dot"></div><span class="file-name" id="fileName">—</span><button class="btn-remove" id="btnRemove">✕</button></div>
+
+<!-- File info -->
+<div class="file-info" id="fileInfo">
+  <div class="file-dot"></div>
+  <span class="file-name" id="fileName">—</span>
+  <button class="btn-remove" id="btnRemove" title="Dosyayı kaldır">✕</button>
+</div>
+
+<!-- Visualizer -->
 <canvas id="visualizer"></canvas>
+
+<!-- Controls -->
 <div class="controls disabled" id="controls">
+
+  <!-- Low-pass filter -->
   <div class="effect-card" id="cardLow">
-    <div class="card-header"><div class="card-title-group"><span class="card-emoji">🔉</span><div><div class="card-title">Low-pass Filter</div><div class="card-subtitle">Tizleri keser — bas sesi bırakır</div></div></div><span class="card-value" id="lowVal">20000 Hz</span></div>
-    <div class="slider-wrap"><input type="range" id="lowPass" min="200" max="20000" value="20000" step="100"><div class="slider-labels"><span>200 Hz</span><span>20 000 Hz</span></div></div>
-  </div>
-  <div class="effect-card" id="cardHigh">
-    <div class="card-header"><div class="card-title-group"><span class="card-emoji">🔊</span><div><div class="card-title">High-pass Filter</div><div class="card-subtitle">Basları keser — tiz sesi bırakır</div></div></div><span class="card-value" id="highVal">20 Hz</span></div>
-    <div class="slider-wrap"><input type="range" id="highPass" min="20" max="5000" value="20" step="20"><div class="slider-labels"><span>20 Hz</span><span>5 000 Hz</span></div></div>
-  </div>
-  <div class="effect-card" id="cardEcho">
-    <div class="card-header"><div class="card-title-group"><span class="card-emoji">🔁</span><div><div class="card-title">Echo / Delay</div><div class="card-subtitle">Yankı efekti ekler</div></div></div><span class="card-value" id="echoVal">0%</span></div>
-    <input type="range" id="echoMix" min="0" max="100" value="0" step="1">
-    <div class="echo-grid">
-      <div class="echo-param"><label>Gecikme süresi — <span id="delayVal">0.3s</span></label><input type="range" id="delayTime" min="0.1" max="1.0" value="0.3" step="0.05"></div>
-      <div class="echo-param"><label>Geri besleme — <span id="feedbackVal">40%</span></label><input type="range" id="feedback" min="0" max="90" value="40" step="1"></div>
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-emoji">🔉</span>
+        <div>
+          <div class="card-title">Low-pass Filter</div>
+          <div class="card-subtitle">Tizleri keser — bas sesi bırakır</div>
+        </div>
+      </div>
+      <span class="card-value" id="lowVal">20000 Hz</span>
+    </div>
+    <div class="slider-wrap">
+      <input type="range" id="lowPass" min="200" max="20000" value="20000" step="100">
+      <div class="slider-labels"><span>200 Hz</span><span>20 000 Hz</span></div>
     </div>
   </div>
-</div>
-<div class="playback-bar"><button class="btn-play" id="btnPlay" disabled>▶</button><div class="time-info"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div class="time-labels"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div><button class="btn-stop" id="btnStop">■ Dur</button></div>
-<button class="btn-reset" id="btnReset">↺ Tüm efektleri sıfırla</button>
-<footer>Web Audio API · Tarayıcıda çalışır, sunucu gerektirmez</footer>
-<script>
-  const slLow = document.getElementById('lowPass');
-  const slHigh = document.getElementById('highPass');
-  const slEcho = document.getElementById('echoMix');
-  const slDelay = document.getElementById('delayTime');
-  const slFeedback = document.getElementById('feedback');
-  const btnReset = document.getElementById('btnReset');
 
+  <!-- High-pass filter -->
+  <div class="effect-card" id="cardHigh">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-emoji">🔊</span>
+        <div>
+          <div class="card-title">High-pass Filter</div>
+          <div class="card-subtitle">Basları keser — tiz sesi bırakır</div>
+        </div>
+      </div>
+      <span class="card-value" id="highVal">20 Hz</span>
+    </div>
+    <div class="slider-wrap">
+      <input type="range" id="highPass" min="20" max="5000" value="20" step="20">
+      <div class="slider-labels"><span>20 Hz</span><span>5 000 Hz</span></div>
+    </div>
+  </div>
+
+  <!-- Echo / Delay -->
+  <div class="effect-card" id="cardEcho">
+    <div class="card-header">
+      <div class="card-title-group">
+        <span class="card-emoji">🔁</span>
+        <div>
+          <div class="card-title">Echo / Delay</div>
+          <div class="card-subtitle">Yankı efekti ekler</div>
+        </div>
+      </div>
+      <span class="card-value" id="echoVal">0%</span>
+    </div>
+    <input type="range" id="echoMix" min="0" max="100" value="0" step="1">
+    <div class="echo-grid">
+      <div class="echo-param">
+        <label>Gecikme süresi — <span id="delayVal">0.3s</span></label>
+        <input type="range" id="delayTime" min="0.1" max="1.0" value="0.3" step="0.05">
+      </div>
+      <div class="echo-param">
+        <label>Geri besleme — <span id="feedbackVal">40%</span></label>
+        <input type="range" id="feedback" min="0" max="90" value="40" step="1">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Playback -->
+<div class="playback-bar">
+  <button class="btn-play" id="btnPlay" disabled>▶</button>
+  <div class="time-info">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="time-labels">
+      <span id="currentTime">0:00</span>
+      <span id="totalTime">0:00</span>
+    </div>
+  </div>
+  <button class="btn-stop" id="btnStop">■ Dur</button>
+</div>
+
+<button class="btn-reset" id="btnReset">↺ Tüm efektleri sıfırla</button>
+
+<footer>Web Audio API · Tarayıcıda çalışır, sunucu gerektirmez</footer>
+
+<script>
+  // ── DOM ──
+  const fileInput    = document.getElementById('fileInput');
+  const uploadZone   = document.getElementById('uploadZone');
+  const fileInfo     = document.getElementById('fileInfo');
+  const fileNameEl   = document.getElementById('fileName');
+  const btnRemove    = document.getElementById('btnRemove');
+  const controls     = document.getElementById('controls');
+  const btnPlay      = document.getElementById('btnPlay');
+  const btnStop      = document.getElementById('btnStop');
+  const btnReset     = document.getElementById('btnReset');
+  const progressFill = document.getElementById('progressFill');
+  const currentTimeEl= document.getElementById('currentTime');
+  const totalTimeEl  = document.getElementById('totalTime');
+  const visualizer   = document.getElementById('visualizer');
+  const ctx2d        = visualizer.getContext('2d');
+
+  // ── Sliders ──
+  const slLow      = document.getElementById('lowPass');
+  const slHigh     = document.getElementById('highPass');
+  const slEcho     = document.getElementById('echoMix');
+  const slDelay    = document.getElementById('delayTime');
+  const slFeedback = document.getElementById('feedback');
+
+  // ── Web Audio ──
+  let audioCtx, source, analyser, lowFilter, highFilter,
+      delayNode, feedbackGain, dryGain, wetGain,
+      audioBuffer, startTime, pauseOffset = 0, isPlaying = false, rafId, vizRaf;
+
+  function buildGraph() {
+    audioCtx   = new (window.AudioContext || window.webkitAudioContext)();
+    analyser   = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+
+    lowFilter  = audioCtx.createBiquadFilter();
+    lowFilter.type = 'lowpass';
+    lowFilter.frequency.value = 20000;
+
+    highFilter = audioCtx.createBiquadFilter();
+    highFilter.type = 'highpass';
+    highFilter.frequency.value = 20;
+
+    delayNode    = audioCtx.createDelay(2.0);
+    feedbackGain = audioCtx.createGain();
+    dryGain      = audioCtx.createGain();
+    wetGain      = audioCtx.createGain();
+
+    delayNode.delayTime.value   = 0.3;
+    feedbackGain.gain.value     = 0.4;
+    dryGain.gain.value          = 1.0;
+    wetGain.gain.value          = 0.0;
+
+    // Signal flow:
+    // source → lowFilter → highFilter → dryGain → analyser → destination
+    //                                 ↘ delayNode → feedbackGain → delayNode (loop)
+    //                                              ↘ wetGain → analyser
+    lowFilter.connect(highFilter);
+
+    highFilter.connect(dryGain);
+    highFilter.connect(delayNode);
+    delayNode.connect(feedbackGain);
+    feedbackGain.connect(delayNode);
+    delayNode.connect(wetGain);
+
+    dryGain.connect(analyser);
+    wetGain.connect(analyser);
+    analyser.connect(audioCtx.destination);
+  }
+
+  function playFrom(offset) {
+    if (source) { try { source.stop(); } catch(e){} }
+    source = audioCtx.createBufferSource();
+    source.buffer = audioBuffer;
+    source.connect(lowFilter);
+    source.start(0, offset);
+    startTime = audioCtx.currentTime - offset;
+    isPlaying = true;
+    btnPlay.textContent = '⏸';
+    source.onended = () => {
+      if (isPlaying) stopPlayback();
+    };
+    startProgress();
+  }
+
+  function stopPlayback() {
+    if (source) { try { source.stop(); source.disconnect(); } catch(e){} }
+    isPlaying = false;
+    pauseOffset = 0;
+    btnPlay.textContent = '▶';
+    progressFill.style.width = '0%';
+    currentTimeEl.textContent = '0:00';
+    cancelAnimationFrame(rafId);
+  }
+
+  function startProgress() {
+    cancelAnimationFrame(rafId);
+    function tick() {
+      if (!isPlaying) return;
+      const elapsed = audioCtx.currentTime - startTime;
+      const dur = audioBuffer.duration;
+      const pct = Math.min((elapsed / dur) * 100, 100);
+      progressFill.style.width = pct + '%';
+      currentTimeEl.textContent = fmt(elapsed);
+      rafId = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s));
+    return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  }
+
+  // ── Visualizer ──
+  function startViz() {
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    const W = visualizer.offsetWidth * window.devicePixelRatio;
+    const H = visualizer.offsetHeight * window.devicePixelRatio;
+    visualizer.width = W;
+    visualizer.height = H;
+
+    function draw() {
+      vizRaf = requestAnimationFrame(draw);
+      analyser.getByteFrequencyData(data);
+      ctx2d.clearRect(0, 0, W, H);
+
+      const barW = (W / data.length) * 2.5;
+      let x = 0;
+      for (let i = 0; i < data.length; i++) {
+        const h = (data[i] / 255) * H;
+        const alpha = 0.5 + (data[i]/255) * 0.5;
+        ctx2d.fillStyle = `rgba(124,92,252,${alpha})`;
+        ctx2d.fillRect(x, H - h, barW, h);
+        x += barW + 1;
+      }
+    }
+    draw();
+  }
+
+  // ── File loading ──
+  function loadFile(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      if (!audioCtx) buildGraph();
+      else { audioCtx.close(); buildGraph(); }
+
+      audioCtx.decodeAudioData(e.target.result.slice(0), buf => {
+        audioBuffer = buf;
+        totalTimeEl.textContent = fmt(buf.duration);
+        pauseOffset = 0;
+        btnPlay.disabled = false;
+        controls.classList.remove('disabled');
+        fileNameEl.textContent = file.name;
+        fileInfo.classList.add('visible');
+        uploadZone.style.display = 'none';
+        visualizer.classList.add('visible');
+        startViz();
+      }, () => alert('Ses dosyası okunamadı.'));
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  fileInput.addEventListener('change', e => {
+    if (e.target.files[0]) loadFile(e.target.files[0]);
+  });
+
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+  uploadZone.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+
+  btnRemove.addEventListener('click', () => {
+    stopPlayback();
+    fileInfo.classList.remove('visible');
+    uploadZone.style.display = '';
+    controls.classList.add('disabled');
+    visualizer.classList.remove('visible');
+    cancelAnimationFrame(vizRaf);
+    fileInput.value = '';
+    audioBuffer = null;
+    btnPlay.disabled = true;
+    totalTimeEl.textContent = '0:00';
+    currentTimeEl.textContent = '0:00';
+    progressFill.style.width = '0%';
+  });
+
+  // ── Play / Pause ──
+  btnPlay.addEventListener('click', () => {
+    if (!audioBuffer) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (isPlaying) {
+      pauseOffset = audioCtx.currentTime - startTime;
+      source.stop();
+      isPlaying = false;
+      btnPlay.textContent = '▶';
+      cancelAnimationFrame(rafId);
+    } else {
+      playFrom(pauseOffset);
+    }
+  });
+
+  btnStop.addEventListener('click', () => {
+    if (!audioBuffer) return;
+    if (isPlaying) stopPlayback();
+    pauseOffset = 0;
+  });
+
+  // ── Slider events ──
   slLow.addEventListener('input', () => {
     const v = +slLow.value;
+    lowFilter.frequency.value = v;
     document.getElementById('lowVal').textContent = v >= 1000 ? `${(v/1000).toFixed(0)} kHz` : `${v} Hz`;
     document.getElementById('cardLow').classList.toggle('active', v < 20000);
   });
 
   slHigh.addEventListener('input', () => {
     const v = +slHigh.value;
+    highFilter.frequency.value = v;
     document.getElementById('highVal').textContent = v >= 1000 ? `${(v/1000).toFixed(1)} kHz` : `${v} Hz`;
     document.getElementById('cardHigh').classList.toggle('active', v > 20);
   });
 
   slEcho.addEventListener('input', () => {
     const v = +slEcho.value;
+    wetGain.gain.value = v / 100;
+    dryGain.gain.value = 1 - (v / 200);
     document.getElementById('echoVal').textContent = `${v}%`;
     document.getElementById('cardEcho').classList.toggle('active', v > 0);
   });
 
-  slDelay.addEventListener('input', () => { document.getElementById('delayVal').textContent = `${(+slDelay.value).toFixed(2)}s`; });
-  slFeedback.addEventListener('input', () => { document.getElementById('feedbackVal').textContent = `${+slFeedback.value}%`; });
+  slDelay.addEventListener('input', () => {
+    const v = +slDelay.value;
+    delayNode.delayTime.value = v;
+    document.getElementById('delayVal').textContent = `${v.toFixed(2)}s`;
+  });
 
+  slFeedback.addEventListener('input', () => {
+    const v = +slFeedback.value;
+    feedbackGain.gain.value = v / 100;
+    document.getElementById('feedbackVal').textContent = `${v}%`;
+  });
+
+  // ── Reset ──
   btnReset.addEventListener('click', () => {
     slLow.value = 20000; slLow.dispatchEvent(new Event('input'));
     slHigh.value = 20;   slHigh.dispatchEvent(new Event('input'));
